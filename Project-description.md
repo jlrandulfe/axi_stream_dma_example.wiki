@@ -1,0 +1,1 @@
+Here is included a detailed description of the components and code in the project
