@@ -2,7 +2,7 @@ Here is included a detailed description of the components and code in the projec
 
 # Programmable software (PS) design 
 
-The software programmed on the PS part of the Zynq does the following:
+The software programmed on the PS is formed by one main script, which can be read [here](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/axi_stream_dma.sdk/axi_dma_interrupt/src/xaxidma_example_sg_intr.c). The main operations of this script are the following:
 
 * The AXI DMA is initialized, and the transmission and reception memory blocks are specified and set as uncacheable.
 * The interruption from the PL is configured as well, so the program is acknowledged when the writing or reading are finished.
@@ -16,7 +16,7 @@ The software programmed on the PS part of the Zynq does the following:
 The logic developed on the PL part of the Zynq contains the following components:
 
 * An AXI-Stream data FIFO is interconnected with the DMA, being the FIFO the slave and the DMA the master of this communication.
-* A custom IP block is connected to the aforementioned FIFO. In this block, a custom algorithm is applied to the incoming data, and the result is sent through a master AXI-Stream port.
+* A custom IP block is connected to the aforementioned FIFO. In this block, a custom algorithm is applied to the incoming data, and the result is sent through a master AXI-Stream port. The code of this IP can be obtained [here](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/ip_repo/stream_algorithm.vhd).
 * A second AXI-Stream data FIFO, connected through its slave port to the custom IP, and its master port to the DMA through the AXI interconnect.
 * A concat component for wiring the interruptions of end of writing and end of reading to the Zynq7 processor.
 
