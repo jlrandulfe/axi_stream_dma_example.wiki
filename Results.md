@@ -47,3 +47,13 @@ It is noticeable that the FPGA itself do not add any additional time than the ne
 
 # FPGA usage reports
 
+The usage and power consumption of the FPGA was checked as well, using the Vivado tools. In the following images are shown the floor planning of the FPGA, and the power resources used by the board, respectively.
+
+![floor planning](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/resources/floorplanning.png)
+
+
+![power](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/resources/power_consumption.png)
+
+
+
+
