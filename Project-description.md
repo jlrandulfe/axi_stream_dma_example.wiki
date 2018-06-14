@@ -4,12 +4,18 @@ Here is included a detailed description of the components and code in the projec
 
 The software programmed on the PS is formed by one main script, which can be read [here](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/axi_stream_dma.sdk/axi_dma_interrupt/src/xaxidma_example_sg_intr.c). The main operations of this script are the following:
 
-* The AXI DMA is initialized, and the transmission and reception memory blocks are specified and set as uncacheable.
+* The AXI DMA is initialized, using the variable type _XAxiDma_, and the transmission and reception memory blocks are specified and set as uncacheable.
 * The interruption from the PL is configured as well, so the program is acknowledged when the writing or reading are finished.
 * Data of previously defined length is created. The packet length is 256 units, and the number of packets and Buffer Descriptors (BDs) per packet are specified as well in the code. A arbitrary pattern is used for creating the data.
 * The data is sent to the DMA engine. First of all, the buffer is flushed. Then, the pointer to the beginning of the data is specified to the DMA buffer, and it is increased until the whole length of the data is covered. Finally, the program indicates the DMA that it can start the transaction.
 * The processor becomes idle at this moment. A void while loop is started, until the transmission and reception of the data is sent.
 * Finally, a function for checking the received data is run. The data is printed to the screen, so the user can do a manual inspection of it.
+
+
+Moreover, the _xtime_l.h_ library was included in the project, so variables of the timer type _XTime_ could be defined in order to measure the timing of the different sections of the code. The timers count the total amount of clock cycles. Hence, the values are divided by _COUNTS_PER_SECOND_ in order to get the time value (Afterwards is multiplied by 10^6, so the value is printed in microseconds)
+
+
+
 
 # Programmable logic (PL) design 
 
