@@ -1,3 +1,10 @@
+Before running the experiments, the project was tested using the _CheckData()_ function in the C program. It was tested for a series of 256 values, and the values were printed as well for manual inspection. In the following figure is shown the initial obtained values, using Putty to connect to the board.
+
+![check results](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/resources/adder_response.png)
+
+After this test, it could be asserted that the FPGA and the microprocessor were working correctly.
+
+
 # Experiment 1: PS-PL streaming timing diagram
 
 The first experiment that was performed in this project was the measurement of the different time intervals throughout the application for sending data to the PL from the PS and bouncing it back, using the AXI DMA and AXI-Stream protocol.
