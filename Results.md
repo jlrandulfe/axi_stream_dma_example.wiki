@@ -7,7 +7,7 @@ After this test, it could be asserted that the FPGA and the microprocessor were 
 
 # Experiment 1: PS-PL streaming timing diagram
 
-The first experiment that was performed in this project was the measurement of the different time intervals throughout the application for sending data to the PL from the PS and bouncing it back, using the AXI DMA and AXI-Stream protocol.
+The first experiment that was performed in this project was the measurement of the different time intervals throughout the application for sending data to the PL from the PS and bouncing it back, using the AXI DMA and AXI-Stream
 
 The number of packets and BDs per packet were varied, in order to assess the influence of this values over the processing and communication timing. The data of the stream is divided into the following fields:
 
@@ -29,6 +29,18 @@ The previous results were converted to Byte rate, dividing the total amount of b
 |:----:|:---------:|:--------:|:-------:|:-------:|:--------:|:--------:|
 | SEND |  78.8 MB/s  |  156.5 MB/s | 179.3 MB/s | 202.6 MB/s | 206.8 MB/s | 211 MB/s |
 | WAIT |   30.1 MB/s  | 79.7 MB/s | 101.6 MB/s | 123.1 MB/s |  129.6 MB/s |  134.7 MB/s  |
+
+
+In the following graph is plotted the trend of the communication byte rates for the different packets lengths
+
+![baud trend](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/resources/byte_trend.png)
+
+
+For the writing process, it was analyzed also what was the time employed for. In the following 2 charts are showed the distribution of sending packets time for a data frame of 256 bytes and for 25600 bytes.
+
+![sending_256](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/resources/sending_256.png)
+
+![sending_25600](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/resources/sending_25600.png)
 
 
 # Experiment 2: vector element-wise operation on the data
