@@ -21,12 +21,21 @@ The previous results were converted to Byte rate, dividing the total amount of b
 |      | 256 Bytes |  1280 B  |  2560 B |  7680 B |  12800 B |  25600 B |
 |:----:|:---------:|:--------:|:-------:|:-------:|:--------:|:--------:|
 | SEND |  78.8 MB/s  |  156.5 MB/s | 179.3 MB/s | 202.6 MB/s | 206.8 MB/s | 211 MB/s |
-| WAIT |   30.12 MB/s  | 79.7 MB/s | 101.6 MB/s | 123.1 MB/s |  129.6 MB/s |  134.7 MB/s  |
+| WAIT |   30.1 MB/s  | 79.7 MB/s | 101.6 MB/s | 123.1 MB/s |  129.6 MB/s |  134.7 MB/s  |
 
 
 # Experiment 2: vector element-wise operation on the data
 
 In this experiment is compared the performance of an element-wise operation on a vector when it is performed on the processor, versus the time it takes performing it on the FPGA. The timing results are showed in the next table.
+
+Namely, the implemented algorithm was a vector adder, where the each element of the output vector is the corresponding value of the input vector multiplied by 2 (or added by itself).
+
+It was done the test on a vector of 2560 elements (bytes), and it was compared the processor time for implementing the algorithm in the processor itself, against the the time for sending using the explained streaming architecture and processing it in the FPGA. The final timing results for both devices are the following:
+
+* Operation done in the microprocessor: **121 microseconds**
+* Operation done in the FPGA: **25.2 microseconds**
+
+It is noticeable that the FPGA itself do not add any additional time than the needed for the data to be streamed there and back, as the addition is an atomic operation that can be performed in less time than the needed for a new value to be presented in the IP input.
 
 
 # FPGA usage reports
