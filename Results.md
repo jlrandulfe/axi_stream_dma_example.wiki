@@ -1,6 +1,27 @@
-# Experiment 1: PS timing diagram
+# Experiment 1: PS-PL streaming timing diagram
 
-The first experiment that was performed in this project was the measurement of the different time intervals throughout the application. The number of packets and BDs per packet were varied, in order to assess the influence of this values over the processing and communication timing.
+The first experiment that was performed in this project was the measurement of the different time intervals throughout the application for sending data to the PL from the PS and bouncing it back, using the AXI DMA and AXI-Stream protocol.
+
+The number of packets and BDs per packet were varied, in order to assess the influence of this values over the processing and communication timing. The data of the stream is divided into the following fields:
+
+* Number of packets
+* Number of BDs per packet
+* Maximum packet length
+
+Hence, the total amount of sent bytes is multiplication of the previous 3 values. In the following table is shown the timing for ordering the DMA to send the specified data (time after which the processor becomes iddle), and the total communication time (until the receive interrupt is raised).
+
+|      | 256 Bytes |  1280 B  |  2560 B |  7680 B |  12800 B |  25600 B |
+|:----:|:---------:|:--------:|:-------:|:-------:|:--------:|:--------:|
+| SEND |  3.25 us  |  8.18 us | 14.3 us | 37.8 us | 61.86 us | 121.3 us |
+| WAIT |   8.5 us  | 16.07 us | 25.2 us | 62.4 us |  98.8 us |  190 us  |
+
+
+The previous results were converted to Byte rate, dividing the total amount of bytes by the time the process took. The following table depicts these results.
+
+|      | 256 Bytes |  1280 B  |  2560 B |  7680 B |  12800 B |  25600 B |
+|:----:|:---------:|:--------:|:-------:|:-------:|:--------:|:--------:|
+| SEND |  78.8 MB/s  |  156.5 MB/s | 179.3 MB/s | 202.6 MB/s | 206.8 MB/s | 211 MB/s |
+| WAIT |   30.12 MB/s  | 79.7 MB/s | 101.6 MB/s | 123.1 MB/s |  129.6 MB/s |  134.7 MB/s  |
 
 
 # Experiment 2: vector element-wise operation on the data
