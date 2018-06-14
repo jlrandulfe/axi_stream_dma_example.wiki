@@ -26,7 +26,9 @@ The logic developed on the PL part of the Zynq contains the following components
 ![DMA connection](http://www.fpgadeveloper.com/wp-content/uploads/2014/08/fpga_developer_20140806_130447.png)
 
 * An AXI-Stream data FIFO is interconnected with the DMA, being the FIFO the slave and the DMA the master of this communication.
-* A custom IP block is connected to the aforementioned FIFO. In this block, a custom algorithm is applied to the incoming data, and the result is sent through a master AXI-Stream port. The code of the algorithm can be obtained [here](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/ip_repo/stream_algorithm.vhd), and the whole design of the IP is stored [here](https://github.com/jlrandulfe/axi_stream_dma_example/tree/master/ip_repo/stream_processing_1.0).
+* A custom IP block is connected to the aforementioned FIFO. In this block, a custom algorithm is applied to the incoming data, and the result is sent through a master AXI-Stream port. The code of the algorithm can be obtained [here](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/ip_repo/stream_algorithm.vhd), and the whole design of the IP is stored [here](https://github.com/jlrandulfe/axi_stream_dma_example/tree/master/ip_repo/stream_processing_1.0). It basically consists on a simple adder, that will set in the output the double of the input value. Its operation is hence atomic, and does not introduce any delay in the pipeline. The implemented hardware is shown in the next figure.
+
+![custom IP](https://github.com/jlrandulfe/axi_stream_dma_example/blob/master/resources/custom_ip_schematic.png)
 * A second AXI-Stream data FIFO, connected through its slave port to the custom IP, and its master port to the DMA through the AXI interconnect.
 * A concat component for wiring the interruptions of end of writing and end of reading to the Zynq7 processor.
 
