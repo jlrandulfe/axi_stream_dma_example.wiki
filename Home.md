@@ -1,6 +1,6 @@
 # Project goal
 
-This project includes an example of the usage of the AXI DMA interface for implementing the AXI-stream protocol. The goal was to assess the performance of this protocol, recording the timings for sending and getting back packets from the FPGA, using different lengths. Some algorithms were also tried over the data on both the FPGA and the processor, so a comparison between both could be made.
+This project includes an example of the usage of the AXI DMA interface for implementing the AXI-stream protocol. The goal was to assess the performance of this protocol, recording the timings for sending and getting back packets from the FPGA, using different frame lengths. Some algorithms were also tried over the data on both the FPGA and the processor, so a comparison between both could be made.
 
 # Base materials
 
